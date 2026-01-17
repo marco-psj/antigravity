@@ -1,0 +1,43 @@
+/* Effects System */
+
+@use "colors" as *;
+
+/* Drop Shadows */
+$shadow-100: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-200: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+$shadow-300: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+$shadow-400: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+$shadow-500: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+$shadow-600: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+/* Inner Shadows */
+$shadow-inner-100: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+$shadow-inner-200: inset 0 2px 4px 0 rgb(0 0 0 / 0.1);
+
+/* Blurs (Backdrop Filter) */
+$blur-overlay: blur(4px);
+$blur-glass: blur(12px) saturate(180%);
+
+/* Effect Classes / Mixins */
+@mixin effect-glass {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: $blur-glass;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Export to CSS Variables for Runtime Use */
+:root {
+    --shadow-100: #{$shadow-100};
+    --shadow-200: #{$shadow-200};
+    --shadow-300: #{$shadow-300};
+    --shadow-400: #{$shadow-400};
+    --shadow-500: #{$shadow-500};
+    --shadow-600: #{$shadow-600};
+
+    --shadow-inner-100: #{$shadow-inner-100};
+    --shadow-inner-200: #{$shadow-inner-200};
+
+    /* Using interpolation for blur values might need care if not strings */
+    --blur-overlay: #{$blur-overlay};
+    --blur-glass: #{$blur-glass};
+}

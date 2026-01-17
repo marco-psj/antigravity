@@ -1,0 +1,71 @@
+@use 'variables' as *;
+@use 'colors' as *;
+
+@mixin text-style($size, $weight, $line-height: $line-height-base, $color: $color-text-primary) {
+    font-family: $font-family-base;
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height;
+    color: $color;
+}
+
+/* Specific Typography Mixins */
+
+@mixin typo-title-hero {
+    @include text-style($font-size-hero, $font-weight-bold, $line-height-tight);
+}
+
+@mixin typo-title-page {
+    @include text-style($font-size-title, $font-weight-semibold, $line-height-tight);
+}
+
+@mixin typo-subtitle {
+    @include text-style($font-size-subtitle, $font-weight-medium, $line-height-tight, $color-text-secondary);
+}
+
+@mixin typo-heading {
+    @include text-style($font-size-heading, $font-weight-semibold, $line-height-base);
+}
+
+@mixin typo-subheading {
+    @include text-style($font-size-subheading, $font-weight-medium, $line-height-base, $color-text-secondary);
+}
+
+@mixin typo-body-base {
+    @include text-style($font-size-body, $font-weight-regular, $line-height-base);
+}
+
+@mixin typo-body-strong {
+    @include text-style($font-size-body, $font-weight-semibold, $line-height-base);
+}
+
+@mixin typo-body-emphasis {
+    font-style: italic;
+    color: $color-text-secondary;
+}
+
+@mixin typo-body-link {
+    @include text-style($font-size-body, $font-weight-medium, $line-height-base, $color-primary);
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+@mixin typo-body-small {
+    @include text-style($font-size-small, $font-weight-regular, $line-height-base, $color-text-secondary);
+}
+
+@mixin typo-body-small-strong {
+    @include text-style($font-size-small, $font-weight-semibold, $line-height-base, $color-text-primary);
+}
+
+@mixin typo-code {
+    font-family: $font-family-code;
+    font-size: $font-size-small;
+    background-color: $color-input-bg;
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+}

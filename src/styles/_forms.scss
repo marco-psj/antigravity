@@ -1,0 +1,267 @@
+@use 'variables' as *;
+@use 'colors' as *;
+@use 'spacing' as *;
+@use 'mixins' as *;
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    /* Slightly rounded */
+    border: 1px solid transparent;
+    font-family: $font-family-base;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    /* Sizes */
+    &--small {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+
+    &--medium {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    &--large {
+        padding: 0.75rem 1.5rem;
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+    }
+
+    /* Variants */
+    &--primary {
+        background-color: $color-brand-default;
+        color: white;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+        &:hover {
+            background-color: $color-brand-hover;
+            box-shadow: 0 4px 6px -1px rgba($color-brand-default, 0.3);
+        }
+
+        &:active {
+            background-color: $color-brand-pressed;
+            transform: translateY(1px);
+        }
+
+        &:disabled {
+            background-color: $color-neutral-300;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    }
+
+    &--secondary {
+        background-color: white;
+        border-color: $color-neutral-300;
+        color: $color-text-secondary;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+        &:hover {
+            background-color: $color-neutral-200;
+            color: $color-text-primary;
+        }
+
+        &:active {
+            background-color: $color-neutral-300;
+        }
+    }
+
+    &--ghost {
+        background-color: transparent;
+        color: $color-text-secondary;
+
+        &:hover {
+            background-color: $color-primary-100;
+            color: $color-brand-default;
+        }
+    }
+
+    &--full {
+        width: 100%;
+    }
+}
+
+/* Base Input Styles (Shared) */
+@mixin input-base {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 8px;
+    border: 1px solid $color-neutral-300;
+    background-color: $color-bg-default;
+    font-family: $font-family-base;
+    font-size: 1rem;
+    color: $color-text-primary;
+    transition: all 0.2s ease;
+    outline: none;
+
+    &::placeholder {
+        color: $color-neutral-500;
+    }
+
+    &:hover {
+        border-color: $color-neutral-400;
+    }
+
+    &:focus {
+        border-color: $color-brand-default;
+        box-shadow: 0 0 0 3px rgba($color-brand-default, 0.15);
+    }
+
+    &:disabled {
+        background-color: $color-neutral-200;
+        cursor: not-allowed;
+    }
+
+    &--error {
+        border-color: $color-danger-500;
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($color-danger-500, 0.15);
+        }
+    }
+}
+
+/* Form Wrapper */
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    width: 100%;
+}
+
+.input-label {
+    @include typo-body-small-strong;
+    color: $color-text-secondary;
+}
+
+.input-helper {
+    font-size: 0.875rem;
+    color: $color-text-tertiary;
+
+    &--error {
+        color: $color-danger-500;
+    }
+}
+
+/* Inputs */
+.input-field {
+    @include input-base;
+}
+
+/* Textarea */
+.textarea-field {
+    @include input-base;
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Select */
+.select-wrapper {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0.625rem;
+        height: 0.625rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        pointer-events: none;
+    }
+}
+
+.select-field {
+    @include input-base;
+    appearance: none;
+    padding-right: 2.5rem;
+}
+
+
+/* Checkbox & Radio (Custom) */
+.checkbox-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-visual {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 4px;
+    border: 1px solid $color-neutral-400;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: white;
+
+    input:checked+& {
+        background-color: $color-brand-default;
+        border-color: $color-brand-default;
+    }
+}
+
+/* Range Slider */
+.range-slider {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: $color-neutral-300;
+    outline: none;
+
+    &::-webkit-slider-thumb {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: $color-neutral-1000;
+        cursor: pointer;
+        border: 2px solid white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Badges / Tags */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    &--neutral {
+        background-color: $color-neutral-200;
+        color: $color-text-secondary;
+    }
+
+    &--primary {
+        background-color: $color-primary-100;
+        color: $color-primary-700;
+    }
+
+    &--outline {
+        background-color: transparent;
+        border: 1px solid $color-neutral-300;
+        color: $color-text-secondary;
+    }
+}

@@ -1,0 +1,41 @@
+/* Spacing System */
+
+/* Base unit: 4px */
+$space-base: 0.25rem;
+
+$space-0: 0;
+$space-100: $space-base; // 4px
+$space-200: $space-base * 2; // 8px
+$space-300: $space-base * 3; // 12px
+$space-400: $space-base * 4; // 16px
+$space-500: $space-base * 5; // 20px
+$space-600: $space-base * 6; // 24px
+$space-800: $space-base * 8; // 32px
+$space-1000: $space-base * 10; // 40px
+$space-1200: $space-base * 12; // 48px
+$space-1600: $space-base * 16; // 64px
+$space-2400: $space-base * 24; // 96px
+$space-3200: $space-base * 32; // 128px
+$space-4800: $space-base * 48; // 192px
+
+/* Semantic Spacing can be mapped here later */
+$space-layout-gutter: $space-600;
+$space-component-padding: $space-400;
+
+/* Export to CSS Variables for Runtime Use */
+:root {
+    --space-0: #{$space-0};
+    --space-100: #{$space-100};
+    --space-200: #{$space-200};
+    --space-300: #{$space-300};
+    --space-400: #{$space-400};
+    --space-500: #{$space-500};
+    --space-600: #{$space-600};
+    --space-800: #{$space-800};
+    --space-1000: #{$space-1000};
+    --space-1200: #{$space-1200};
+    --space-1600: #{$space-1600};
+    --space-2400: #{$space-2400};
+    --space-3200: #{$space-3200};
+    --space-4800: #{$space-4800};
+}

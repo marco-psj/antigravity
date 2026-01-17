@@ -1,0 +1,102 @@
+/* Color System */
+
+/* Primitives - Neutral */
+$color-neutral-100: #FFFFFF;
+$color-neutral-200: #F9FAFB;
+$color-neutral-300: #E5E7EB;
+$color-neutral-400: #D1D5DB;
+$color-neutral-500: #9CA3AF;
+$color-neutral-600: #6B7280;
+$color-neutral-700: #4B5563;
+$color-neutral-800: #374151;
+$color-neutral-900: #1F2937;
+$color-neutral-1000: #111827;
+
+/* Primitives - Primary (Pink/Magenta based on user image) */
+$color-primary-100: #FCE7F3;
+$color-primary-200: #FBCFE8;
+$color-primary-300: #F9A8D4;
+$color-primary-400: #F472B6;
+$color-primary-500: #EC4899;
+$color-primary-600: #DB2777;
+$color-primary-700: #BE185D;
+$color-primary-800: #9D174D;
+$color-primary-900: #831843;
+
+/* Primitives - Success (Green) */
+$color-success-100: #DCFCE7;
+$color-success-500: #22C55E;
+$color-success-700: #15803D;
+
+/* Primitives - Warning (Yellow) */
+$color-warning-100: #FEF9C3;
+$color-warning-500: #EAB308;
+$color-warning-700: #A16207;
+
+/* Primitives - Danger (Red) */
+$color-danger-100: #FEE2E2;
+$color-danger-500: #EF4444;
+$color-danger-700: #B91C1C;
+
+
+/* State Mappings */
+$color-bg-default: $color-neutral-100;
+$color-bg-subtle: $color-neutral-200;
+
+$color-text-primary: $color-neutral-1000;
+$color-text-secondary: $color-neutral-700;
+$color-text-tertiary: $color-neutral-500;
+$color-text-inverse: $color-neutral-100;
+
+$color-border-default: $color-neutral-300;
+$color-border-focus: $color-primary-400;
+/* Soft pink focus */
+
+/* Brand Tokens */
+$color-brand-default: $color-primary-500;
+$color-brand-hover: $color-primary-400;
+$color-brand-pressed: $color-primary-600;
+
+/* Legacy / Compat Support */
+$color-primary: $color-brand-default;
+$color-bground: $color-bg-default;
+$color-input-bg: $color-neutral-200;
+$color-input-border: $color-neutral-400;
+
+/* Export to CSS Variables for Runtime Use */
+:root {
+    --color-neutral-100: #{$color-neutral-100};
+    --color-neutral-200: #{$color-neutral-200};
+    --color-neutral-300: #{$color-neutral-300};
+    --color-neutral-400: #{$color-neutral-400};
+    --color-neutral-500: #{$color-neutral-500};
+    --color-neutral-600: #{$color-neutral-600};
+    --color-neutral-700: #{$color-neutral-700};
+    --color-neutral-800: #{$color-neutral-800};
+    --color-neutral-900: #{$color-neutral-900};
+    --color-neutral-1000: #{$color-neutral-1000};
+
+    --color-primary-100: #{$color-primary-100};
+    --color-primary-200: #{$color-primary-200};
+    --color-primary-300: #{$color-primary-300};
+    --color-primary-400: #{$color-primary-400};
+    --color-primary-500: #{$color-primary-500};
+    --color-primary-600: #{$color-primary-600};
+    --color-primary-700: #{$color-primary-700};
+    --color-primary-800: #{$color-primary-800};
+    --color-primary-900: #{$color-primary-900};
+
+    --color-success-500: #{$color-success-500};
+    --color-warning-500: #{$color-warning-500};
+    --color-danger-500: #{$color-danger-500};
+
+    --color-bg-default: #{$color-bg-default};
+    --color-text-primary: #{$color-text-primary};
+    --color-text-secondary: #{$color-text-secondary};
+    --color-text-tertiary: #{$color-text-tertiary};
+    --color-border-default: #{$color-border-default};
+    --color-border-focus: #{$color-border-focus};
+    --color-input-bg: #{$color-input-bg};
+
+    --color-brand-default: #{$color-brand-default};
+}

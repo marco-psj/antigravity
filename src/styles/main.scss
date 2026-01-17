@@ -1,0 +1,100 @@
+@use 'reset';
+@use 'variables' as *;
+@use 'colors' as *;
+@use 'spacing' as *;
+@use 'effects' as *;
+@use 'forms' as *;
+@use 'layout' as *;
+@use 'mixins' as *;
+
+body {
+    font-family: $font-family-base;
+    background-color: $color-bground;
+    color: $color-text-primary;
+    padding: 2rem;
+}
+
+/* Utility Classes */
+.typo-hero {
+    @include typo-title-hero;
+}
+
+.typo-title {
+    @include typo-title-page;
+}
+
+.typo-subtitle {
+    @include typo-subtitle;
+}
+
+.typo-heading {
+    @include typo-heading;
+}
+
+.typo-subheading {
+    @include typo-subheading;
+}
+
+.typo-body {
+    @include typo-body-base;
+}
+
+.typo-body-strong {
+    @include typo-body-strong;
+}
+
+.typo-body-emphasis {
+    @include typo-body-emphasis;
+}
+
+.typo-link {
+    @include typo-body-link;
+}
+
+.typo-small {
+    @include typo-body-small;
+}
+
+.typo-small-strong {
+    @include typo-body-small-strong;
+}
+
+.typo-code {
+    @include typo-code;
+}
+
+/* Layout Helpers for Demo */
+.demo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 4rem;
+}
+
+.demo-section {
+    border: 1px solid #e5e7eb;
+    padding: 2rem;
+    border-radius: 12px;
+    background-color: #f9fafb;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    align-items: baseline;
+}
+
+.demo-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
